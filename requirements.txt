@@ -1,0 +1,37 @@
+# ── LlamaIndex core ───────────────────────────────────────────────
+llama-index-core
+
+# ── LlamaIndex integrations ───────────────────────────────────────
+llama-index-readers-github          # GithubRepositoryReader
+llama-index-vector-stores-chroma    # ChromaVectorStore
+llama-index-embeddings-huggingface  # HuggingFaceEmbedding
+llama-index-llms-groq               # Groq LLM
+llama-index-retrievers-bm25         # BM25Retriever
+llama-index-postprocessor-sbert-rerank # cross-encoder reranker
+
+# ── LangGraph + LangChain ─────────────────────────────────────────
+langgraph
+langchain-core      # BaseMessage, HumanMessage, AIMessage (used in state)
+langchain-groq      # Groq LLM inside LangGraph nodes
+
+# ── Vector store ──────────────────────────────────────────────────
+chromadb
+
+# ── Embeddings + reranking ────────────────────────────────────────
+sentence-transformers   # all-MiniLM-L6-v2 embeddings + cross-encoder reranking
+
+# ── Code parsing (used by CodeSplitter internally) ────────────────
+tree-sitter
+tree-sitter-languages   # Python, JS, TS language grammars for AST splitting
+
+# ── BM25 ──────────────────────────────────────────────────────────
+rank_bm25
+
+# ── FastAPI server ────────────────────────────────────────────────
+fastapi
+uvicorn[standard]   # ASGI server to run FastAPI
+httpx               # async HTTP client (used in FastAPI testing)
+
+# ── Utilities ─────────────────────────────────────────────────────
+python-dotenv       # loads .env into os.environ
+pydantic            # request/response schemas in FastAPI

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeRAG — GitHub Codebase Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">CodeRAG</span>
+      </div>
+
+      <!-- Repo indexing form -->
+      <div class="repo-bar" id="repo-bar">
+        <input
+          type="text"
+          id="repo-input"
+          placeholder="owner/repo  e.g. karpathy/minGPT"
+          spellcheck="false"
+        >
+        <button id="index-btn" onclick="indexRepo()">Index repo</button>
+        <span id="index-status" class="index-status"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Chat area ────────────────────────────────────────────── -->
+  <main>
+    <div id="messages" class="messages">
+
+      <!-- Welcome message -->
+      <div class="message assistant">
+        <div class="bubble">
+          <p>Hello! Index a GitHub repository above and then ask me anything about the codebase.</p>
+          <p class="hint">Try: <em>"How is the attention mechanism implemented?"</em></p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Input bar ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="input-bar">
+      <textarea
+        id="question-input"
+        placeholder="Ask a question about the codebase..."
+        rows="1"
+        onkeydown="handleKeydown(event)"
+      ></textarea>
+      <button id="send-btn" onclick="sendMessage()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
